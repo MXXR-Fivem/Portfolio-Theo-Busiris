@@ -1,0 +1,291 @@
+export const fr = {
+    meta: {
+        siteName: "Théo Busiris",
+        home: {
+            title: "Théo Busiris · Développeur fullstack, cofondateur et CTO de Gosper",
+            description:
+                "Théo Busiris, développeur fullstack à Paris, cofondateur et CTO de Gosper, portail d'IA pour les entreprises. Stage recherché dès avril 2027, puis alternance.",
+        },
+        gosper: {
+            title: "Gosper, étude de cas · Théo Busiris",
+            description:
+                "Gosper, portail d'IA pour les entreprises : le problème, le produit, mon rôle de cofondateur et CTO et ce qui bloque une fusion.",
+        },
+        vibaura: {
+            title: "Vibaura, étude de cas · Théo Busiris",
+            description:
+                "Vibaura, classement de padel : API NestJS, application Flutter, site et back-office Next.js sur un seul contrat OpenAPI. Projet arrêté en 2026.",
+        },
+        work: {
+            title: "Projets · Théo Busiris",
+            description:
+                "Tous les projets de Théo Busiris : Gosper, Smartlinks V2, Vibaura, Kaiju, boutique FiveM, projets Epitech en web, mobile, Rust et données.",
+        },
+        jobTitle: "Développeur fullstack",
+        ogRole: "Développeur fullstack",
+        ogVenture: "Cofondateur et CTO · Gosper",
+    },
+    nav: {
+        gosper: "Gosper",
+        work: "Projets",
+        about: "À propos",
+        contact: "Contact",
+        cv: "CV",
+        skip: "Aller au contenu",
+        theme: "Changer de thème clair ou sombre",
+        langLabel: "Read in English",
+        langShort: "EN",
+        main: "Navigation principale",
+    },
+    hero: {
+        kicker: ["Développeur fullstack", "Paris", "cofondateur et CTO de Gosper"],
+        titleStart: "Je construis des plateformes entières, ",
+        titleAccent: "du schéma Postgres au serveur de production.",
+        lead: "En ce moment : Gosper, un portail d'IA pour les entreprises. Les salariés gardent l'usage de l'IA, l'entreprise garde la maîtrise de ses données.",
+        short: "Cofondateur et CTO de Gosper, un portail d'IA pour les entreprises.",
+        availability:
+            "Disponible pour un stage d'avril à septembre 2027, puis pour une alternance d'un an à partir de septembre 2027.",
+        availabilityShort: "Stage dès avril 2027, puis alternance",
+        ctaCase: "Lire l'étude Gosper",
+        ctaCv: "CV (PDF)",
+        caption: ["Canon à planeurs de Gosper, 1970.", "Cliquez pour lancer un planeur."],
+        pause: ["Pause", "Mettre l'animation en pause"],
+        play: ["Relancer", "Relancer l'animation"],
+    },
+    gosper: {
+        rail: ["Cofondateur, CTO", "Depuis décembre 2025"],
+        title: "Les équipes gardent l'IA. L'entreprise garde la maîtrise de ses données.",
+        intro: "Les salariés utilisent déjà l'IA générative sur des comptes personnels, hors de tout contrôle. Gosper leur donne un portail unique vers les modèles du marché, remplace les données sensibles avant l'envoi, et rend à l'entreprise les budgets, les accès et la traçabilité. Nous sommes quatre cofondateurs. Je porte la technique : architecture, code, sécurité, déploiement.",
+        role: [
+            {
+                tag: "backend",
+                title: "Architecture et backend",
+                text: "Je décide de l'implémentation : le modèle de données, l'API et les règles qui protègent les données de chaque entreprise.",
+            },
+            {
+                tag: "clients",
+                title: "Portail, terminal, mobile",
+                text: "Le portail web, l'outil en ligne de commande et l'application mobile reposent sur la même API.",
+            },
+            {
+                tag: "production",
+                title: "Sécurité et mise en production",
+                text: "Les serveurs, les déploiements et la sécurité sont sous ma responsabilité : ce qui est livré doit tenir en production.",
+            },
+        ],
+        stack: ["TypeScript", "NestJS", "PostgreSQL", "Next.js", "Flutter", "Docker"],
+        more: "Lire l'étude complète",
+    },
+    trace: {
+        bar: "un message, de bout en bout",
+        note: "données fictives",
+        tabsLabel: "Scénario",
+        skipped: "non exécuté",
+        request: "claire.l · équipe Juridique · organisation fictive",
+        scenarios: [
+            {
+                id: "ok",
+                label: "Message accepté",
+                lines: [
+                    { step: "message", text: "question posée dans le portail", end: "" },
+                    { step: "budget", text: "Juridique : 41,20 € sur 150 €", end: "ok" },
+                    { step: "filtrage", marks: ["1 e-mail", "1 n° de sécu"], text: "remplacés par des jetons", end: "" },
+                    { step: "modèle", text: "celui choisi dans la conversation", end: "" },
+                    { step: "réponse", text: "rendue au salarié", end: "" },
+                    { step: "journal", text: "qui, quand, quel modèle, quel coût", end: "" },
+                ],
+            },
+            {
+                id: "quota",
+                label: "Budget épuisé",
+                lines: [
+                    { step: "message", text: "question posée dans le portail", end: "" },
+                    { step: "budget", text: "Juridique : 150 € sur 150 €", end: "refusé", stop: true },
+                    { step: "filtrage", text: "", end: "" },
+                    { step: "modèle", text: "rien n'est envoyé au fournisseur", end: "" },
+                    { step: "réponse", text: "", end: "" },
+                    { step: "journal", text: "refus enregistré", end: "" },
+                ],
+            },
+        ],
+    },
+    work: {
+        rail: ["Autres travaux", "2021 à 2026"],
+        title: "Avant et à côté.",
+        all: "Tous les projets",
+        items: [
+            {
+                year: "2026",
+                title: "Smartlinks V2, Base for Music",
+                text: "Stage de trois mois. Une fonctionnalité complète écrite seul depuis un dépôt vide : front, back et données.",
+                stack: "next · nest · kysely",
+                href: "/work#smartlinks-v2",
+            },
+            {
+                year: "2026",
+                title: "Vibaura",
+                text: "Cofondateur et CTO. Classement de padel : app Flutter, site Next.js, API NestJS, un seul contrat OpenAPI. Projet arrêté.",
+                stack: "flutter · nest · prisma",
+                href: "/vibaura",
+            },
+            {
+                year: "depuis 2021",
+                title: "Boutique de scripts FiveM",
+                text: "Vendre, livrer et maintenir du code pour de vrais acheteurs, avec le support qui va avec.",
+                stack: "lua · typescript",
+                href: "/work#fivem-store",
+            },
+        ],
+        fivemStats: "{customers} clients, {sales} ventes.",
+    },
+    index: {
+        year: "Année",
+        project: "Projet",
+        role: "Rôle",
+        stack: "Stack",
+    },
+    about: {
+        rail: ["À propos", "Epitech Paris"],
+        title: "J'apprends en livrant.",
+        paragraphs: [
+            "Le même réflexe depuis le début : apprendre vite, livrer du concret, corriger les points faibles, recommencer.",
+            "Epitech Paris d'un côté, une société de l'autre. Chez Gosper je décide de l'implémentation, du modèle de données jusqu'au serveur qui tourne en production.",
+            "Ce que je recherche : un problème clair, une interface qui reste limpide malgré la complexité, un backend qui tient quand l'usage arrive.",
+        ],
+        aside: "À côté du code : du padel, en compétition, et des chats.",
+        photoAlt: "Portrait de Théo Busiris",
+        interview: "Voir l'interview vidéo",
+        interviewLabel: "Interview vidéo de Théo Busiris",
+        interviewClose: "Fermer la vidéo",
+        stackTitle: "Ce que j'utilise",
+        stack: [
+            { label: "Backend", items: "NestJS, Node.js, Rust, REST, OpenAPI" },
+            { label: "Données", items: "PostgreSQL, Prisma, Kysely, Redis" },
+            { label: "Web", items: "Next.js, React, TypeScript, Tailwind CSS" },
+            { label: "Mobile", items: "Flutter, React Native" },
+            { label: "Livraison", items: "Docker, CI/CD, Turborepo, Playwright, serveurs dédiés" },
+            { label: "Aussi", items: "C, Lua, Python pour l'analyse de données" },
+        ],
+    },
+    contact: {
+        rail: ["Contact"],
+        title: "Stage, alternance ou projet :",
+        description: "Le formulaire arrive directement dans ma boîte mail.",
+        firstName: "Prénom",
+        lastName: "Nom",
+        email: "E-mail",
+        message: "Message",
+        send: "Envoyer le message",
+        sending: "Envoi en cours…",
+        success: "Message envoyé. Je réponds vite.",
+        error: "L'envoi a échoué. Écrivez-moi directement par e-mail.",
+        privacy: "Les réponses sont traitées via Formspree.",
+    },
+    footer: {
+        rights: "Théo Busiris · Paris",
+    },
+    caseStudy: {
+        back: "Accueil",
+        kicker: "Étude de cas",
+        title: "Gosper",
+        lead: "Un portail d'IA pour les entreprises : un accès unique aux modèles du marché, où l'entreprise garde la maîtrise des coûts, des accès et de ses données.",
+        facts: [
+            { label: "Rôle", value: "Cofondateur, CTO" },
+            { label: "Période", value: "Depuis décembre 2025" },
+            { label: "Équipe", value: "Quatre cofondateurs" },
+            { label: "Hébergement", value: "Serveurs en France" },
+        ],
+        site: "gosper.fr",
+        figureAlt: "Aperçu de Gosper : tableau d'usage, chat et journal",
+        figureCaption: "Console, chat et journal. Données fictives.",
+        sections: {
+            problem: {
+                rail: "Le problème",
+                title: "L'IA est déjà dans l'entreprise, sur des comptes personnels.",
+                paragraphs: [
+                    "Les collaborateurs utilisent l'IA générative au quotidien, souvent hors de tout contrôle : aucune vue sur ce qui part, vers quel modèle, ni à quel coût. L'interdire ne fonctionne pas.",
+                    "Gosper donne un portail unique, fourni par l'entreprise. Trois promesses tiennent le produit : filtrer ce qui part, tracer l'usage, alerter vite en cas d'usage anormal.",
+                ],
+            },
+            product: {
+                rail: "Le produit",
+                title: "Ce qui arrive à un message.",
+                paragraphs: [
+                    "Avant d'atteindre un modèle, chaque message passe par Gosper. Le budget de l'équipe est vérifié, les données sensibles sont remplacées par des jetons, l'usage est inscrit au journal. L'exemple ci-dessous est fictif.",
+                    "Le même service se retrouve dans le portail web, dans le terminal et sur mobile. Claude Code et Codex passent aussi par Gosper, sans modification.",
+                ],
+            },
+            role: {
+                rail: "Mon rôle",
+                title: "Du modèle de données au serveur en production.",
+            },
+            quality: {
+                rail: "La qualité",
+                title: "Ce qui bloque une fusion.",
+                items: [
+                    "Build, vérification des types, lint et tests doivent être verts.",
+                    "Les tests d'intégration tournent sur une vraie base de données, pas sur un simulacre.",
+                    "Des parcours de bout en bout rejouent le produit dans un vrai navigateur.",
+                    "Un autre cofondateur relit chaque changement avant la fusion.",
+                ],
+            },
+        },
+        stackTitle: "Stack",
+        next: "Voir les autres projets",
+    },
+    vibaura: {
+        title: "Vibaura",
+        lead: "Un classement de padel de confiance : chaque résultat de match est validé avant de compter.",
+        facts: [
+            { label: "Rôle", value: "Cofondateur, CTO" },
+            { label: "Période", value: "2026" },
+            { label: "Statut", value: "Projet arrêté" },
+            { label: "Périmètre", value: "API, mobile, site, back-office" },
+        ],
+        figureAlt: "Aperçu de Vibaura",
+        figureCaption: "Vibaura, 2026.",
+        sections: {
+            problem: {
+                rail: "Le problème",
+                title: "Le padel n'a aucun classement de confiance.",
+                paragraphs: [
+                    "Les scores se perdent dans des groupes de discussion et aucun niveau n'est comparable.",
+                    "Vibaura proposait un classement de type Elo, alimenté par des résultats de match validés, avec un fil d'actualité et des widgets de classement intégrables.",
+                ],
+            },
+            built: {
+                rail: "Ce que j'ai construit",
+                title: "Quatre applications, un seul contrat.",
+                paragraphs: [
+                    "Une API NestJS, une application Flutter, un site et un back-office Next.js. L'API décrit ses routes une fois, dans un contrat OpenAPI : les clients web et mobile sont générés depuis ce contrat et restent typés de bout en bout.",
+                ],
+                items: [
+                    "Classement de type Elo.",
+                    "Validation stricte des résultats de match.",
+                    "Fil d'actualité.",
+                    "Widgets de classement intégrables sur un autre site.",
+                ],
+            },
+            kept: {
+                rail: "Ce que j'en garde",
+                title: "Le projet est arrêté, la méthode reste.",
+                paragraphs: [
+                    "J'en garde une architecture conçue de bout en bout et des principes que j'applique toujours : un contrat unique, un monorepo, des clients générés.",
+                ],
+            },
+        },
+        next: "Lire l'étude Gosper",
+    },
+    workPage: {
+        back: "Accueil",
+        kicker: "Projets",
+        title: "Tout ce que j'ai livré, du plus récent au plus ancien.",
+        lead: "Sociétés, stage, projets personnels et projets Epitech.",
+        problem: "Problème",
+        outcome: "Résultat",
+        live: "Voir en ligne",
+        github: "Code",
+        caseStudy: "Lire l'étude de cas",
+        stopped: "Projet arrêté",
+    },
+};

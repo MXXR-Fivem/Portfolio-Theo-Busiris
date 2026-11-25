@@ -1,0 +1,97 @@
+1
+00:00:00,000 --> 00:00:02,150
+Bonjour, je m'appelle Théo Busiris,
+j'ai 18 ans
+
+2
+00:00:02,150 --> 00:00:05,080
+et je suis major de piscine du
+programme Bachelor à Epitech Paris.
+
+3
+00:00:09,080 --> 00:00:11,000
+J'ai trouvé la piscine
+déjà très intéressante
+
+4
+00:00:11,000 --> 00:00:13,280
+parce que ça m'a permis de découvrir
+de nouveaux langages,
+
+5
+00:00:13,280 --> 00:00:16,160
+surtout de nouvelles technologies.
+J'avais déjà codé sur mon temps libre,
+
+6
+00:00:16,160 --> 00:00:18,200
+mais j'ai bien aimé le fait
+que ça soit très divers
+
+7
+00:00:18,200 --> 00:00:20,160
+et le partage avec tout le monde.
+
+8
+00:00:20,160 --> 00:00:22,700
+C'est un rythme à prendre, mais je dirais
+que si on est à Epitech,
+
+9
+00:00:22,700 --> 00:00:25,360
+c'est que l'informatique, c'est
+quelque chose qui nous passionne.
+
+10
+00:00:25,360 --> 00:00:28,600
+J'ai pas trop compté mes heures et
+j'ai aimé venir tôt et partir très tard.
+
+11
+00:00:28,640 --> 00:00:31,000
+C'est une pédagogie par projet,
+c'est assez différent du lycée,
+
+12
+00:00:31,000 --> 00:00:33,520
+et moi, c'est ce qui m'a fait
+venir à Epitech,
+
+13
+00:00:33,520 --> 00:00:36,920
+parce que je pense que dans l'informatique,
+c'est les mêmes conditions qu'en entreprise :
+
+14
+00:00:36,920 --> 00:00:39,960
+en fait, on apprend en pratiquant,
+en faisant des erreurs et en continuant.
+
+15
+00:00:39,960 --> 00:00:42,920
+Je dirais déjà qu'Epitech m'a permis
+de faire de belles rencontres.
+
+16
+00:00:42,920 --> 00:00:45,200
+J'ai un bon groupe d'amis que j'ai pu
+rencontrer à la piscine
+
+17
+00:00:45,200 --> 00:00:47,000
+et même avant, au WEI.
+
+18
+00:00:47,000 --> 00:00:49,600
+Je trouve ça super intéressant parce
+qu'on a tous des compétences différentes,
+
+19
+00:00:49,600 --> 00:00:51,320
+des domaines de prédilection,
+
+20
+00:00:51,320 --> 00:00:54,440
+et donc ça permet d'échanger
+et de s'aider quand on en a envie.
+
