@@ -17,7 +17,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     if (!isLocale(locale)) return {};
     const t = getContent(locale);
     return {
-        title: t.meta.vibaura.title,
         description: t.meta.vibaura.description,
         alternates: alternates(locale, "/vibaura"),
         openGraph: {

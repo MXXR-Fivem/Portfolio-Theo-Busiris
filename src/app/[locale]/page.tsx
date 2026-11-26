@@ -24,7 +24,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     if (!isLocale(locale)) return {};
     const t = getContent(locale);
     return {
-        title: t.meta.home.title,
         description: t.meta.home.description,
         alternates: alternates(locale),
         openGraph: { title: t.meta.home.title, description: t.meta.home.description, url: pageUrl(locale) },

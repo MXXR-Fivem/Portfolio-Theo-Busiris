@@ -35,7 +35,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
     return {
         metadataBase: new URL(siteUrl),
-        title: t.meta.home.title,
+        // The browser tab always shows the name alone; share cards keep a title per page.
+        title: t.meta.siteName,
         description: t.meta.home.description,
         authors: [{ name: profile.name, url: siteUrl }],
         creator: profile.name,
