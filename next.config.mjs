@@ -4,6 +4,8 @@ const nextConfig = {
         return [
             // The previous site published this portrait; search engines still know its address.
             { source: "/photo.png", destination: "/portrait.jpg", permanent: true },
+            // Links shared before the CV was renamed.
+            { source: "/cv_no_stage_no_num.pdf", destination: "/cv-theo-busiris.pdf", permanent: true },
         ];
     },
 };

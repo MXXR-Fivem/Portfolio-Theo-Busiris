@@ -11,7 +11,7 @@ export const en: Content = {
         gosper: {
             title: "Gosper, case study · Théo Busiris",
             description:
-                "Gosper, an AI portal for companies: the problem, the product, my role as co-founder and CTO, and what blocks a merge.",
+                "Gosper, an AI portal for companies: the problem, the product, and my role as co-founder and CTO.",
         },
         vibaura: {
             title: "Vibaura, case study · Théo Busiris",
@@ -206,7 +206,7 @@ export const en: Content = {
                 title: "AI is already inside the company, on personal accounts.",
                 paragraphs: [
                     "Employees use generative AI every day, often outside any oversight: no view of what leaves, to which model, or at what cost. Banning it does not work.",
-                    "Gosper provides a single portal, supplied by the company. Three promises hold the product together: filter what leaves, trace usage, alert quickly on abnormal use.",
+                    "Gosper provides a single portal, supplied by the company. Three promises hold the product together: filter what leaves, trace usage, keep budgets in check.",
                 ],
             },
             product: {
@@ -220,16 +220,6 @@ export const en: Content = {
             role: {
                 rail: "My role",
                 title: "From the data model to the server in production.",
-            },
-            quality: {
-                rail: "Quality",
-                title: "What blocks a merge.",
-                items: [
-                    "Build, type checking, lint and tests have to be green.",
-                    "Integration tests run against a real database, not a mock.",
-                    "End-to-end journeys replay the product in a real browser.",
-                    "Another co-founder reviews every change before it is merged.",
-                ],
             },
         },
         stackTitle: "Stack",
@@ -281,7 +271,7 @@ export const en: Content = {
     workPage: {
         back: "Home",
         kicker: "Projects",
-        title: "Everything I have shipped, most recent first.",
+        title: "Everything I have shipped.",
         lead: "Companies, an internship, personal projects and Epitech projects.",
         problem: "Problem",
         outcome: "Outcome",

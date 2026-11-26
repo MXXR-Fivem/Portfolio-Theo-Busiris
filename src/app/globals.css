@@ -482,19 +482,13 @@
         color: var(--ink);
     }
 
-    /* Portrait: small, in the label column, in the grey of the page until it is hovered. */
+    /* Portrait: small, in the label column. */
     .portrait {
         width: 100%;
         max-width: 152px;
         height: auto;
         margin-top: 18px;
         border: 1px solid var(--line);
-        filter: grayscale(1) contrast(1.04);
-        transition: filter 0.6s var(--ease);
-    }
-
-    .portrait:hover {
-        filter: none;
     }
 
     .h2 {

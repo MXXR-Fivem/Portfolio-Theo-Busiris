@@ -22,7 +22,7 @@ export type Project = {
     en: ProjectText;
 };
 
-/** Most recent first. The FiveM store closes the list: it is the oldest and still running. */
+/** In the order Theo wants them shown. Gosper leads /work; the home index skips it, it has its own section. */
 export const projects: Project[] = [
     {
         slug: "gosper",
@@ -50,60 +50,6 @@ export const projects: Project[] = [
                 "Employees already use generative AI on personal accounts, outside any oversight. Banning it does not work.",
             outcome:
                 "A product available from the web portal, the terminal and mobile. I own the technical side: architecture, code, security, deployment.",
-        },
-    },
-    {
-        slug: "kaiju",
-        year: "2026",
-        image: "/kaiju.png",
-        stack: ["Rust", "Actix Web", "SQLx", "SQLite", "Angular", "Leaflet", "WebSocket", "Docker"],
-        liveUrl: "https://kaiju.busiristheo.com",
-        githubUrl: "https://github.com/MXXR-Fivem/Kaiju",
-        fr: {
-            title: "Kaiju, gestion de crise",
-            role: "Projet personnel",
-            summary:
-                "Plateforme de gestion de crise pour une ville fictive : réservation de ressources, transferts entre quartiers selon des règles strictes, routes maritimes, niveaux d'alerte et notifications WebSocket en temps réel.",
-            problem:
-                "L'allocation des ressources de secours ne peut pas faire confiance au client : seuils de rétention, adjacence, transits et permissions doivent être validés côté serveur.",
-            outcome:
-                "Un backend Rust avec Actix Web, SQLite et SQLx, un code HTTP explicite pour chaque règle métier violée, un hub d'événements WebSocket, des tests de bout en bout Playwright et un déploiement en ligne.",
-        },
-        en: {
-            title: "Kaiju, crisis manager",
-            role: "Personal project",
-            summary:
-                "A crisis management platform for a fictional city: resource reservations, transfers between districts under strict rules, maritime routes, escalation levels and live WebSocket alerts.",
-            problem:
-                "Emergency resource allocation cannot trust the client: retention thresholds, adjacency, transits and permissions have to be enforced server-side.",
-            outcome:
-                "A Rust backend with Actix Web, SQLite and SQLx, an explicit HTTP code for every business rule broken, a WebSocket event hub, Playwright end-to-end tests and a live deployment.",
-        },
-    },
-    {
-        slug: "smartlinks-v2",
-        year: "2026",
-        image: "/smartlinks-v2.jpg",
-        stack: ["Next.js", "React", "Mantine", "NestJS", "Kysely", "PostgreSQL", "Turborepo"],
-        fr: {
-            title: "Smartlinks V2, Base for Music",
-            role: "Stage de trois mois",
-            summary:
-                "La V2 des smartlinks de Base for Music, écrite seul depuis un dépôt vide : une page publique par sortie où l'auditeur choisit Spotify, Deezer, Apple Music ou YouTube, ajoute le titre à sa playlist ou l'ouvre sur la plateforme.",
-            problem:
-                "Un morceau sort sur toutes les plateformes de streaming à la fois. Les auditeurs ont besoin d'un lien unique qui mène à leur service habituel.",
-            outcome:
-                "Une fonctionnalité tenue de bout en bout, front, back et données, dans le monorepo Turborepo de l'entreprise.",
-        },
-        en: {
-            title: "Smartlinks V2, Base for Music",
-            role: "Three-month internship",
-            summary:
-                "The V2 of Base for Music's smartlinks, written on my own from an empty repo: one public page per release where a listener picks Spotify, Deezer, Apple Music or YouTube, adds the track to their playlist or opens it on the platform.",
-            problem:
-                "A release lives on every streaming platform at once. Fans need a single link that takes them to their own service.",
-            outcome:
-                "One feature owned end to end, front, back and data, inside the company's Turborepo monorepo.",
         },
     },
     {
@@ -135,6 +81,103 @@ export const projects: Project[] = [
         },
     },
     {
+        slug: "smartlinks-v2",
+        year: "2026",
+        image: "/smartlinks-v2.jpg",
+        stack: ["Next.js", "React", "Mantine", "NestJS", "Kysely", "PostgreSQL", "Turborepo"],
+        fr: {
+            title: "Smartlinks V2, Base for Music",
+            role: "Stage de trois mois",
+            summary:
+                "La V2 des smartlinks de Base for Music, écrite seul depuis un dépôt vide : une page publique par sortie où l'auditeur choisit Spotify, Deezer, Apple Music ou YouTube, ajoute le titre à sa playlist ou l'ouvre sur la plateforme.",
+            problem:
+                "Un morceau sort sur toutes les plateformes de streaming à la fois. Les auditeurs ont besoin d'un lien unique qui mène à leur service habituel.",
+            outcome:
+                "Une fonctionnalité tenue de bout en bout, front, back et données, dans le monorepo Turborepo de l'entreprise.",
+        },
+        en: {
+            title: "Smartlinks V2, Base for Music",
+            role: "Three-month internship",
+            summary:
+                "The V2 of Base for Music's smartlinks, written on my own from an empty repo: one public page per release where a listener picks Spotify, Deezer, Apple Music or YouTube, adds the track to their playlist or opens it on the platform.",
+            problem:
+                "A release lives on every streaming platform at once. Fans need a single link that takes them to their own service.",
+            outcome:
+                "One feature owned end to end, front, back and data, inside the company's Turborepo monorepo.",
+        },
+    },
+    {
+        slug: "campaign-platform",
+        year: "2026",
+        stack: ["Next.js", "NestJS", "PostgreSQL", "Prisma", "WebSocket", "Leaflet", "Docker", "Traefik", "GitLab CI"],
+        fr: {
+            title: "Plateforme de mobilisation, présidentielle 2027",
+            role: "Freelance, équipe de cinq développeurs",
+            summary:
+                "L'application de mobilisation d'un mouvement politique pour la présidentielle 2027 : formations avec quiz et examens, actions terrain sur une carte de France, votes sur le programme, webinaires, niveaux, badges et mentorat, notifications en temps réel.",
+            problem:
+                "Un mouvement politique doit former, mobiliser et consulter ses militants dans toute la France, sur un seul outil qui tient les pics de la campagne.",
+            outcome:
+                "Front, back, infra et CI/CD. J'ai mis en place le déploiement continu, serveur par serveur avec retour arrière, la diffusion des gains d'XP en temps réel, le vote en deux phases et le référencement du site public.",
+        },
+        en: {
+            title: "Campaign platform, 2027 presidential election",
+            role: "Freelance, team of five developers",
+            summary:
+                "The mobilisation app of a political movement for the 2027 French presidential election: training with quizzes and exams, field actions on a map of France, votes on the manifesto, webinars, levels, badges and mentoring, real-time notifications.",
+            problem:
+                "A political movement has to train, mobilise and consult its activists across France, on one tool that holds up when the campaign peaks.",
+            outcome:
+                "Front end, back end, infra and CI/CD. I set up continuous deployment, server by server with rollback, real-time XP updates, two-phase voting and search optimisation for the public site.",
+        },
+    },
+    {
+        slug: "fivem-store",
+        year: { fr: "2021 →", en: "2021 →" },
+        image: "/mxxrshop.png",
+        stack: ["Lua", "TypeScript", "SQL", "Tebex", "Discord"],
+        liveUrl: "https://mxxr.tebex.io",
+        fr: {
+            title: "Boutique de scripts FiveM",
+            role: "Fondateur, freelance",
+            summary:
+                "Une boutique Tebex où je conçois, vends et maintiens les scripts que font tourner des serveurs FiveM, avec un support direct sur Discord.",
+            problem:
+                "Les propriétaires de serveurs ont besoin de scripts fiables, de mises à jour et d'un support, pas d'un téléchargement sans suivi.",
+            outcome: "Une vraie activité : livraison, support client et maintenance dans la durée.",
+        },
+        en: {
+            title: "FiveM script store",
+            role: "Founder, freelance",
+            summary:
+                "A Tebex store where I build, sell and maintain the scripts FiveM servers run, with direct support on Discord.",
+            problem: "Server owners need reliable scripts, updates and support, not a one-shot download.",
+            outcome: "A real business: delivery, customer support and long-term maintenance.",
+        },
+    },
+    {
+        slug: "padel-hub",
+        year: "2026",
+        image: "/padel_hub.png",
+        stack: ["React Native", "Expo", "Docker"],
+        githubUrl: "https://github.com/MXXR-Fivem/Padel-hub",
+        fr: {
+            title: "Padel Hub",
+            role: "Projet personnel",
+            summary:
+                "Publications, messagerie directe, groupes, recherche d'entraîneurs et organisation de matchs dans une seule application mobile.",
+            problem: "Les joueurs jonglent entre plusieurs outils pour trouver un terrain, organiser une partie et rester en contact.",
+            outcome: "Une expérience mobile pensée pour un seul sport et son public.",
+        },
+        en: {
+            title: "Padel Hub",
+            role: "Personal project",
+            summary: "Posts, direct messages, groups, coach discovery and match organisation, in one padel-only mobile app.",
+            problem: "Players juggle several tools to find courts, organise sessions and stay in touch.",
+            outcome: "A mobile experience built for one sport and one audience.",
+        },
+    },
+    {
         slug: "starz",
         year: "2026",
         image: "/Starz.jpg",
@@ -161,28 +204,6 @@ export const projects: Project[] = [
         },
     },
     {
-        slug: "padel-hub",
-        year: "2026",
-        image: "/padel_hub.png",
-        stack: ["React Native", "Expo", "Docker"],
-        githubUrl: "https://github.com/MXXR-Fivem/Padel-hub",
-        fr: {
-            title: "Padel Hub",
-            role: "Projet personnel",
-            summary:
-                "Publications, messagerie directe, groupes, recherche d'entraîneurs et organisation de matchs dans une seule application mobile.",
-            problem: "Les joueurs jonglent entre plusieurs outils pour trouver un terrain, organiser une partie et rester en contact.",
-            outcome: "Une expérience mobile pensée pour un seul sport et son public.",
-        },
-        en: {
-            title: "Padel Hub",
-            role: "Personal project",
-            summary: "Posts, direct messages, groups, coach discovery and match organisation, in one padel-only mobile app.",
-            problem: "Players juggle several tools to find courts, organise sessions and stay in touch.",
-            outcome: "A mobile experience built for one sport and one audience.",
-        },
-    },
-    {
         slug: "eco-go",
         year: "2026",
         image: "/ecogo.png",
@@ -201,6 +222,34 @@ export const projects: Project[] = [
             summary: "Hackathon project comparing environmental action across French municipalities.",
             problem: "Open environmental datasets are too dense for citizens who just want a comparison.",
             outcome: "A data prototype that turns public records into something people can read.",
+        },
+    },
+    {
+        slug: "kaiju",
+        year: "2026",
+        image: "/kaiju.png",
+        stack: ["Rust", "Actix Web", "SQLx", "SQLite", "Angular", "Leaflet", "WebSocket", "Docker"],
+        liveUrl: "https://kaiju.busiristheo.com",
+        githubUrl: "https://github.com/MXXR-Fivem/Kaiju",
+        fr: {
+            title: "Kaiju, gestion de crise",
+            role: "Projet personnel",
+            summary:
+                "Plateforme de gestion de crise pour une ville fictive : réservation de ressources, transferts entre quartiers selon des règles strictes, routes maritimes, niveaux d'alerte et notifications WebSocket en temps réel.",
+            problem:
+                "L'allocation des ressources de secours ne peut pas faire confiance au client : seuils de rétention, adjacence, transits et permissions doivent être validés côté serveur.",
+            outcome:
+                "Un backend Rust avec Actix Web, SQLite et SQLx, un code HTTP explicite pour chaque règle métier violée, un hub d'événements WebSocket, des tests de bout en bout Playwright et un déploiement en ligne.",
+        },
+        en: {
+            title: "Kaiju, crisis manager",
+            role: "Personal project",
+            summary:
+                "A crisis management platform for a fictional city: resource reservations, transfers between districts under strict rules, maritime routes, escalation levels and live WebSocket alerts.",
+            problem:
+                "Emergency resource allocation cannot trust the client: retention thresholds, adjacency, transits and permissions have to be enforced server-side.",
+            outcome:
+                "A Rust backend with Actix Web, SQLite and SQLx, an explicit HTTP code for every business rule broken, a WebSocket event hub, Playwright end-to-end tests and a live deployment.",
         },
     },
     {
@@ -289,30 +338,6 @@ export const projects: Project[] = [
             summary: "A social to-do app shipped in three weeks: full web stack, dedicated backend, containerised deployment.",
             problem: "Shipping fast means holding scope and technical consistency at the same time.",
             outcome: "The milestone where frontend, API, database and deployment first read as one system.",
-        },
-    },
-    {
-        slug: "fivem-store",
-        year: { fr: "2021 →", en: "2021 →" },
-        image: "/mxxrshop.png",
-        stack: ["Lua", "TypeScript", "SQL", "Tebex", "Discord"],
-        liveUrl: "https://mxxr.tebex.io",
-        fr: {
-            title: "Boutique de scripts FiveM",
-            role: "Fondateur, freelance",
-            summary:
-                "Une boutique Tebex où je conçois, vends et maintiens les scripts que font tourner des serveurs FiveM, avec un support direct sur Discord.",
-            problem:
-                "Les propriétaires de serveurs ont besoin de scripts fiables, de mises à jour et d'un support, pas d'un téléchargement sans suivi.",
-            outcome: "Une vraie activité : livraison, support client et maintenance dans la durée.",
-        },
-        en: {
-            title: "FiveM script store",
-            role: "Founder, freelance",
-            summary:
-                "A Tebex store where I build, sell and maintain the scripts FiveM servers run, with direct support on Discord.",
-            problem: "Server owners need reliable scripts, updates and support, not a one-shot download.",
-            outcome: "A real business: delivery, customer support and long-term maintenance.",
         },
     },
 ];

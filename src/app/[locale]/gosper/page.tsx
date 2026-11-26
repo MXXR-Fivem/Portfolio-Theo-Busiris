@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Band, { Prose } from "@/components/Band";
-import Glider from "@/components/Glider";
 import RequestTrace from "@/components/RequestTrace";
 import { RoleCards } from "@/components/home/sections";
 import { getContent } from "@/content";
@@ -94,17 +93,6 @@ export default async function GosperCaseStudy({ params }: Props) {
                 <div className="role-grid">
                     <RoleCards t={t} />
                 </div>
-            </Band>
-
-            <Band id="quality" rail={s.quality.rail} title={s.quality.title}>
-                <ul className="checks">
-                    {s.quality.items.map((item) => (
-                        <li key={item}>
-                            <Glider />
-                            <span>{item}</span>
-                        </li>
-                    ))}
-                </ul>
                 <p className="mono stack" aria-label={c.stackTitle}>
                     {t.gosper.stack.map((item) => (
                         <span key={item}>{item}</span>

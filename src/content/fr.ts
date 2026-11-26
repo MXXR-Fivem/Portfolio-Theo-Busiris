@@ -9,7 +9,7 @@ export const fr = {
         gosper: {
             title: "Gosper, étude de cas · Théo Busiris",
             description:
-                "Gosper, portail d'IA pour les entreprises : le problème, le produit, mon rôle de cofondateur et CTO et ce qui bloque une fusion.",
+                "Gosper, portail d'IA pour les entreprises : le problème, le produit, et mon rôle de cofondateur et CTO.",
         },
         vibaura: {
             title: "Vibaura, étude de cas · Théo Busiris",
@@ -204,7 +204,7 @@ export const fr = {
                 title: "L'IA est déjà dans l'entreprise, sur des comptes personnels.",
                 paragraphs: [
                     "Les collaborateurs utilisent l'IA générative au quotidien, souvent hors de tout contrôle : aucune vue sur ce qui part, vers quel modèle, ni à quel coût. L'interdire ne fonctionne pas.",
-                    "Gosper donne un portail unique, fourni par l'entreprise. Trois promesses tiennent le produit : filtrer ce qui part, tracer l'usage, alerter vite en cas d'usage anormal.",
+                    "Gosper donne un portail unique, fourni par l'entreprise. Trois promesses tiennent le produit : filtrer ce qui part, tracer l'usage, tenir les budgets.",
                 ],
             },
             product: {
@@ -218,16 +218,6 @@ export const fr = {
             role: {
                 rail: "Mon rôle",
                 title: "Du modèle de données au serveur en production.",
-            },
-            quality: {
-                rail: "La qualité",
-                title: "Ce qui bloque une fusion.",
-                items: [
-                    "Build, vérification des types, lint et tests doivent être verts.",
-                    "Les tests d'intégration tournent sur une vraie base de données, pas sur un simulacre.",
-                    "Des parcours de bout en bout rejouent le produit dans un vrai navigateur.",
-                    "Un autre cofondateur relit chaque changement avant la fusion.",
-                ],
             },
         },
         stackTitle: "Stack",
@@ -279,7 +269,7 @@ export const fr = {
     workPage: {
         back: "Accueil",
         kicker: "Projets",
-        title: "Tout ce que j'ai livré, du plus récent au plus ancien.",
+        title: "Tout ce que j'ai livré.",
         lead: "Sociétés, stage, projets personnels et projets Epitech.",
         problem: "Problème",
         outcome: "Résultat",

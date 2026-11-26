@@ -124,15 +124,10 @@ export function GosperSection({ t, base }: SectionProps) {
     );
 }
 
-/** The three projects Theo puts forward come first, the rest follows by date. Gosper has its own section. */
-const FEATURED = ["smartlinks-v2", "vibaura", "fivem-store"];
-
 export function WorkSection({ t, base, fivemLine, locale }: SectionProps & { fivemLine: string; locale: Locale }) {
     const w = t.workPage;
-    const ordered = [
-        ...FEATURED.map((slug) => projects.find((project) => project.slug === slug)!),
-        ...projects.filter((project) => project.slug !== "gosper" && !FEATURED.includes(project.slug)),
-    ];
+    // Same order as the projects list. Gosper has its own section.
+    const ordered = projects.filter((project) => project.slug !== "gosper");
     const rows: IndexRow[] = ordered.map((project) => {
         const text = project[locale];
         const links: IndexRow["links"] = [];

@@ -13,7 +13,7 @@ export const profile = {
     email: "contact@busiristheo.com",
     github: "https://github.com/MXXR-Fivem",
     linkedin: "https://linkedin.com/in/theobusiris",
-    cv: "/cv_no_stage_no_num.pdf",
+    cv: "/cv-theo-busiris.pdf",
     gosper: "https://gosper.fr",
 };
 
