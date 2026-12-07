@@ -34,8 +34,9 @@ export function alternates(locale: Locale, path = "") {
         languages: {
             fr: pageUrl("fr", path),
             en: pageUrl("en", path),
-            // The address without a locale redirects each visitor to their language.
-            "x-default": `${siteUrl}${path || "/"}`,
+            // Points at the default-language page itself: the address without a locale
+            // is a 307 redirect, and Google folds it into /en as a duplicate.
+            "x-default": pageUrl(defaultLocale, path),
         },
     };
 }
