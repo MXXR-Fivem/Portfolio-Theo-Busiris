@@ -279,5 +279,6 @@ export const en: Content = {
         github: "Code",
         caseStudy: "Read the case study",
         stopped: "Project stopped",
+        imageAlt: "Preview of {title}",
     },
 };

@@ -16,6 +16,7 @@ export type IndexRow = {
     text: string;
     outcome: string;
     image?: string;
+    imageAlt: string;
     links: { href: string; label: string; primary?: boolean; external?: boolean }[];
 };
 
@@ -195,7 +196,7 @@ export default function ProjectIndex({ rows, labels, initial }: { rows: IndexRow
                                     {row.image ? (
                                         <figure className="index-shot">
                                             {seen.includes(row.slug) ? (
-                                                <Image src={row.image} alt="" width={800} height={500} sizes="(max-width: 960px) 360px, 30vw" />
+                                                <Image src={row.image} alt={row.imageAlt} width={800} height={500} sizes="(max-width: 960px) 360px, 30vw" />
                                             ) : null}
                                         </figure>
                                     ) : null}

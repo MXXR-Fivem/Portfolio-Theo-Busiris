@@ -145,6 +145,7 @@ export function WorkSection({ t, base, fivemLine, locale }: SectionProps & { fiv
             text: project.slug === "fivem-store" && fivemLine ? `${fivemLine} ${text.summary}` : text.summary,
             outcome: text.outcome,
             image: project.image,
+            imageAlt: w.imageAlt.replace("{title}", text.title),
             links,
         };
     });

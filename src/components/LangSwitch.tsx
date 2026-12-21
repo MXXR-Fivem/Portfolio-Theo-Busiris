@@ -18,7 +18,7 @@ export default function LangSwitch({ locale, label, short }: { locale: Locale; l
     }
 
     return (
-        <a href={href} hrefLang={target} lang={target} className="lang" aria-label={label} title={label} onClick={remember}>
+        <a href={href} hrefLang={target} lang={target} className="lang" aria-label={`${short}, ${label}`} title={label} onClick={remember}>
             {short}
         </a>
     );

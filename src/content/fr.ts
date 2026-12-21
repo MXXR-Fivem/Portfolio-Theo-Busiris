@@ -277,5 +277,6 @@ export const fr = {
         github: "Code",
         caseStudy: "Lire l'étude de cas",
         stopped: "Projet arrêté",
+        imageAlt: "Aperçu de {title}",
     },
 };
