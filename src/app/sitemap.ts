@@ -1,15 +1,12 @@
 import type { MetadataRoute } from "next";
-import { alternates, locales, pageUrl } from "@/lib/site";
+import { alternates, locales, pages, pageUrl } from "@/lib/site";
 
-const paths = ["", "/gosper", "/vibaura", "/work"];
-
+/** No priority or changefreq: Google ignores both. lastmod is the real date of the content, not the build. */
 export default function sitemap(): MetadataRoute.Sitemap {
-    return paths.flatMap((path) =>
+    return Object.entries(pages).flatMap(([path, { modified }]) =>
         locales.map((locale) => ({
             url: pageUrl(locale, path),
-            lastModified: new Date(),
-            changeFrequency: "monthly" as const,
-            priority: path === "" ? 1 : 0.8,
+            lastModified: modified,
             alternates: { languages: alternates(locale, path).languages },
         }))
     );

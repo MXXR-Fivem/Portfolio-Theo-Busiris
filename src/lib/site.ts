@@ -12,7 +12,7 @@ export const profile = {
     name: "Théo Busiris",
     email: "contact@busiristheo.com",
     github: "https://github.com/MXXR-Fivem",
-    linkedin: "https://linkedin.com/in/theobusiris",
+    linkedin: "https://www.linkedin.com/in/theobusiris/",
     cv: "/cv-theo-busiris.pdf",
     gosper: "https://gosper.fr",
 };
@@ -20,6 +20,27 @@ export const profile = {
 /** Absolute URL of a page in a given locale, used for canonical and hreflang. */
 export function pageUrl(locale: Locale, path = "") {
     return `${siteUrl}/${locale}${path}`;
+}
+
+/**
+ * Pages of the site with the day their content was published and last changed in a visible way.
+ * Update `modified` by hand with the content: search engines ignore dates that move at every build.
+ */
+export const pages = {
+    "": { published: "2026-11-25", modified: "2026-12-21" },
+    "/gosper": { published: "2026-11-25", modified: "2026-12-21" },
+    "/vibaura": { published: "2026-11-25", modified: "2026-12-21" },
+    "/work": { published: "2026-11-25", modified: "2026-12-21" },
+} as const;
+export type PagePath = keyof typeof pages;
+
+/** Open Graph fields every page repeats: a page's openGraph block replaces the layout's one, it is not merged. */
+export function openGraphBase(locale: Locale) {
+    return {
+        siteName: profile.name,
+        locale: locale === "fr" ? "fr_FR" : "en_US",
+        alternateLocale: locale === "fr" ? "en_US" : "fr_FR",
+    };
 }
 
 /** The generated card of a locale. A page that sets its own openGraph block must repeat it: the block is not merged. */
