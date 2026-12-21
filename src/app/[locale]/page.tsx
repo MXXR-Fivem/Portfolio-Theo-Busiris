@@ -12,7 +12,8 @@ import {
     loadHome,
 } from "@/components/home/sections";
 import { getContent } from "@/content";
-import { alternates, isLocale, pageUrl, siteUrl } from "@/lib/site";
+import { personRef } from "@/lib/schema";
+import { alternates, isLocale, openGraphBase, pages, pageUrl } from "@/lib/site";
 
 // The FiveM figures come from Tebex: refresh them hourly instead of on every visit.
 export const revalidate = 3600;
@@ -24,9 +25,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     if (!isLocale(locale)) return {};
     const t = getContent(locale);
     return {
+        title: t.meta.home.title,
         description: t.meta.home.description,
         alternates: alternates(locale),
-        openGraph: { title: t.meta.home.title, description: t.meta.home.description, url: pageUrl(locale) },
+        openGraph: {
+            ...openGraphBase(locale),
+            type: "profile",
+            title: t.meta.home.title,
+            description: t.meta.home.description,
+            url: pageUrl(locale),
+        },
     };
 }
 
@@ -42,7 +50,9 @@ export default async function Home({ params }: Props) {
         inLanguage: locale,
         name: t.meta.home.title,
         description: t.meta.home.description,
-        mainEntity: { "@id": `${siteUrl}/#person` },
+        dateCreated: pages[""].published,
+        dateModified: pages[""].modified,
+        mainEntity: personRef,
     };
 
     return (

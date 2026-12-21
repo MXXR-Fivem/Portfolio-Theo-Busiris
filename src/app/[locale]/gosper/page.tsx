@@ -6,7 +6,8 @@ import Band, { Prose } from "@/components/Band";
 import RequestTrace from "@/components/RequestTrace";
 import { RoleCards } from "@/components/home/sections";
 import { getContent } from "@/content";
-import { alternates, isLocale, ogImage, pageUrl, profile, siteUrl } from "@/lib/site";
+import { article, breadcrumb } from "@/lib/schema";
+import { alternates, isLocale, ogImage, openGraphBase, pageUrl, profile } from "@/lib/site";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -15,9 +16,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     if (!isLocale(locale)) return {};
     const t = getContent(locale);
     return {
+        title: t.meta.gosper.title,
         description: t.meta.gosper.description,
         alternates: alternates(locale, "/gosper"),
         openGraph: {
+            ...openGraphBase(locale),
             title: t.meta.gosper.title,
             description: t.meta.gosper.description,
             url: pageUrl(locale, "/gosper"),
@@ -37,14 +40,13 @@ export default async function GosperCaseStudy({ params }: Props) {
 
     const structuredData = {
         "@context": "https://schema.org",
-        "@type": "Article",
-        headline: t.meta.gosper.title,
-        description: t.meta.gosper.description,
-        inLanguage: locale,
-        url: pageUrl(locale, "/gosper"),
-        image: `${siteUrl}/gosper.png`,
-        author: { "@id": `${siteUrl}/#person` },
-        about: { "@type": "Organization", name: "Gosper", url: profile.gosper },
+        "@graph": [
+            {
+                ...article(locale, "/gosper", t.meta.gosper, "/gosper.png"),
+                about: { "@type": "Organization", name: "Gosper", url: profile.gosper },
+            },
+            breadcrumb(locale, c.back, c.title, "/gosper"),
+        ],
     };
 
     return (
@@ -71,7 +73,7 @@ export default async function GosperCaseStudy({ params }: Props) {
                             width={1600}
                             height={1000}
                             sizes="(max-width: 1180px) 100vw, 1084px"
-                            priority
+                            preload
                         />
                         <figcaption className="mono">{c.figureCaption}</figcaption>
                     </figure>

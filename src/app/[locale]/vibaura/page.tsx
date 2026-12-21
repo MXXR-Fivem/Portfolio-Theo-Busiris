@@ -6,7 +6,8 @@ import Band, { Prose } from "@/components/Band";
 import Glider from "@/components/Glider";
 import { getContent } from "@/content";
 import { projects } from "@/content/projects";
-import { alternates, isLocale, ogImage, pageUrl, siteUrl } from "@/lib/site";
+import { article, breadcrumb } from "@/lib/schema";
+import { alternates, isLocale, ogImage, openGraphBase, pageUrl } from "@/lib/site";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -17,9 +18,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     if (!isLocale(locale)) return {};
     const t = getContent(locale);
     return {
+        title: t.meta.vibaura.title,
         description: t.meta.vibaura.description,
         alternates: alternates(locale, "/vibaura"),
         openGraph: {
+            ...openGraphBase(locale),
             title: t.meta.vibaura.title,
             description: t.meta.vibaura.description,
             url: pageUrl(locale, "/vibaura"),
@@ -40,13 +43,10 @@ export default async function VibauraCaseStudy({ params }: Props) {
 
     const structuredData = {
         "@context": "https://schema.org",
-        "@type": "Article",
-        headline: t.meta.vibaura.title,
-        description: t.meta.vibaura.description,
-        inLanguage: locale,
-        url: pageUrl(locale, "/vibaura"),
-        image: `${siteUrl}/vibaura.png`,
-        author: { "@id": `${siteUrl}/#person` },
+        "@graph": [
+            article(locale, "/vibaura", t.meta.vibaura, "/vibaura.png"),
+            breadcrumb(locale, t.caseStudy.back, v.title, "/vibaura"),
+        ],
     };
 
     return (
@@ -73,7 +73,7 @@ export default async function VibauraCaseStudy({ params }: Props) {
                             width={1600}
                             height={1000}
                             sizes="(max-width: 1180px) 100vw, 1084px"
-                            priority
+                            preload
                         />
                         <figcaption className="mono">{v.figureCaption}</figcaption>
                     </figure>

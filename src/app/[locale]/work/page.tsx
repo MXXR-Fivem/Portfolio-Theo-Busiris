@@ -5,7 +5,8 @@ import { notFound } from "next/navigation";
 import { getFivemLine } from "@/components/home/sections";
 import { getContent } from "@/content";
 import { projects } from "@/content/projects";
-import { alternates, isLocale, ogImage, pageUrl } from "@/lib/site";
+import { breadcrumb, personRef } from "@/lib/schema";
+import { alternates, isLocale, ogImage, openGraphBase, pages, pageUrl, siteUrl } from "@/lib/site";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -14,9 +15,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     if (!isLocale(locale)) return {};
     const t = getContent(locale);
     return {
+        title: t.meta.work.title,
         description: t.meta.work.description,
         alternates: alternates(locale, "/work"),
         openGraph: {
+            ...openGraphBase(locale),
+            type: "website",
             title: t.meta.work.title,
             description: t.meta.work.description,
             url: pageUrl(locale, "/work"),
@@ -35,6 +39,42 @@ export default async function Work({ params }: Props) {
     const w = t.workPage;
     const base = `/${locale}`;
     const fivemLine = await getFivemLine(locale);
+
+    const structuredData = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "CollectionPage",
+                url: pageUrl(locale, "/work"),
+                inLanguage: locale,
+                name: t.meta.work.title,
+                description: t.meta.work.description,
+                dateModified: pages["/work"].modified,
+                about: personRef,
+                mainEntity: {
+                    "@type": "ItemList",
+                    numberOfItems: projects.length,
+                    itemListElement: projects.map((project, index) => ({
+                        "@type": "ListItem",
+                        position: index + 1,
+                        item: {
+                            "@type": "CreativeWork",
+                            name: project[locale].title,
+                            description: project[locale].summary,
+                            url: project.caseStudy
+                                ? pageUrl(locale, project.caseStudy)
+                                : `${pageUrl(locale, "/work")}#${project.slug}`,
+                            image: project.image ? `${siteUrl}${project.image}` : undefined,
+                            keywords: project.stack.join(", "),
+                            sameAs: [project.liveUrl, project.githubUrl].filter(Boolean),
+                            contributor: personRef,
+                        },
+                    })),
+                },
+            },
+            breadcrumb(locale, w.back, w.kicker, "/work"),
+        ],
+    };
 
     return (
         <main id="main">
@@ -116,11 +156,11 @@ export default async function Work({ params }: Props) {
                                 <figure>
                                     <Image
                                         src={project.image}
-                                        alt=""
+                                        alt={w.imageAlt.replace("{title}", text.title)}
                                         width={800}
                                         height={500}
                                         sizes="(max-width: 860px) 100vw, 420px"
-                                        priority={index === 0}
+                                        preload={index === 0}
                                     />
                                 </figure>
                             ) : null}
@@ -128,6 +168,7 @@ export default async function Work({ params }: Props) {
                     );
                 })}
             </div>
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
         </main>
     );
 }

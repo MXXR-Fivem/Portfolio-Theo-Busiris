@@ -8,7 +8,7 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import ScrollFx from "@/components/ScrollFx";
 import { getContent } from "@/content";
-import { isLocale, locales, profile, siteUrl } from "@/lib/site";
+import { defaultLocale, isLocale, locales, openGraphBase, pageUrl, profile, siteUrl } from "@/lib/site";
 
 const grotesk = Geist({
     subsets: ["latin"],
@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
     return {
         metadataBase: new URL(siteUrl),
-        // The browser tab always shows the name alone; share cards keep a title per page.
+        // Fallback for the 404 page: every other page sets its own title.
         title: t.meta.siteName,
         description: t.meta.home.description,
         authors: [{ name: profile.name, url: siteUrl }],
@@ -46,12 +46,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
             follow: true,
             googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
         },
-        openGraph: {
-            siteName: t.meta.siteName,
-            locale: locale === "fr" ? "fr_FR" : "en_US",
-            alternateLocale: locale === "fr" ? "en_US" : "fr_FR",
-            type: "website",
-        },
+        openGraph: { ...openGraphBase(locale), type: "website" },
         twitter: { card: "summary_large_image" },
     };
 }
@@ -86,7 +81,7 @@ export default async function LocaleLayout({
                 "@type": "Person",
                 "@id": `${siteUrl}/#person`,
                 name: profile.name,
-                url: `${siteUrl}/${locale}`,
+                url: pageUrl(defaultLocale),
                 image: `${siteUrl}/portrait.jpg`,
                 jobTitle: t.meta.jobTitle,
                 description: t.meta.home.description,
@@ -101,8 +96,9 @@ export default async function LocaleLayout({
             {
                 "@type": "WebSite",
                 "@id": `${siteUrl}/#website`,
-                url: siteUrl,
+                url: `${siteUrl}/`,
                 name: t.meta.siteName,
+                alternateName: "busiristheo.com",
                 inLanguage: ["fr", "en"],
                 publisher: { "@id": `${siteUrl}/#person` },
             },
@@ -113,6 +109,7 @@ export default async function LocaleLayout({
         <html lang={locale} className={`${grotesk.variable} ${code.variable}`} suppressHydrationWarning>
             <head>
                 <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+                <link rel="describedby" type="text/markdown" href="/llms.txt" />
             </head>
             <body>
                 <a className="skip" href="#main">
