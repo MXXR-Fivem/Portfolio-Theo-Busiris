@@ -1,10 +1,15 @@
 import { ImageResponse } from "next/og";
 import { getContent } from "@/content";
-import { isLocale, profile } from "@/lib/site";
+import { isLocale, locales, profile } from "@/lib/site";
 
 export const alt = "Théo Busiris";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+
+/** Drawn at build time: a social network that fetches the card does not wait for the fonts. */
+export function generateStaticParams() {
+    return locales.map((locale) => ({ locale }));
+}
 
 // satori (next/og's renderer) cannot parse woff2, so the family is fetched as ttf
 // from Google Fonts, subset to the glyphs this image uses.

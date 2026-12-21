@@ -1,4 +1,8 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+// Replaces the layout's "index, follow".
+export const metadata: Metadata = { robots: { index: false } };
 
 /** Not-found pages get no params: both languages are shown. */
 export default function NotFound() {

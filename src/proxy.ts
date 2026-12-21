@@ -27,7 +27,10 @@ export function proxy(request: NextRequest) {
 
     const url = request.nextUrl.clone();
     url.pathname = `/${locale}${pathname === "/" ? "" : pathname}`;
-    return NextResponse.redirect(url);
+    const response = NextResponse.redirect(url);
+    // The target depends on the visitor: a shared cache must not serve one visitor's redirect to another.
+    response.headers.set("Vary", "Accept-Language, Cookie");
+    return response;
 }
 
 export default proxy;
